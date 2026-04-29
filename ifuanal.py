@@ -852,7 +852,7 @@ class IFUCube(object):
         # Remove pixels not connected to any peak
         labeled_nearmap, nlabels = ndimage.label(near_map)
         good_labels = np.unique(labeled_nearmap[peaks])
-        goodlabeled_nearmap = (np.in1d(labeled_nearmap, good_labels)
+        goodlabeled_nearmap = (np.isin(labeled_nearmap, good_labels)
                                .reshape(labeled_nearmap.shape))
         near_map[~goodlabeled_nearmap] = 0
         
@@ -880,7 +880,7 @@ class IFUCube(object):
             _nrmap[_nrmap != i] = 0
             _lblmap, _nlbl = ndimage.label(_nrmap)
             _goodlbl = np.unique(_lblmap[peaks])
-            _goodlblmap = np.in1d(_lblmap, _goodlbl).reshape(_nrmap.shape)
+            _goodlblmap = np.isin(_lblmap, _goodlbl).reshape(_nrmap.shape)
             near_map[(~_goodlblmap) & (_nrmap > 0)] = 0
             peak_val = line_map[xy[0], xy[1]]
             near_map[(line_map < min_frac_flux * peak_val) & (_nrmap > 0)] = 0
@@ -1214,7 +1214,7 @@ class IFUCube(object):
             bin_num = self._get_bin_nums("all")
         elif isinstance(bin_num, (int, float)):
             bin_num = [bin_num]
-        if not np.all(np.in1d(bin_num, self._get_bin_nums("all"))):
+        if not np.all(np.isin(bin_num, self._get_bin_nums("all"))):
             raise ValueError("one or more bin numbers given do not exist")
 
         if not clobber:
@@ -1299,7 +1299,7 @@ class IFUCube(object):
             bin_num = self._get_bin_nums("all")
         elif isinstance(bin_num, (int, float)):
             bin_num = [bin_num]
-        if not np.all(np.in1d(bin_num, self._get_bin_nums("all"))):
+        if not np.all(np.isin(bin_num, self._get_bin_nums("all"))):
             print("one or more bin numbers given do not exist")
             return
 
@@ -1386,7 +1386,7 @@ class IFUCube(object):
                 return
         elif isinstance(bin_num, (int, float)):
             bin_num = [bin_num]
-        if not np.all(np.in1d(bin_num, self._get_bin_nums("nocontbad"))):
+        if not np.all(np.isin(bin_num, self._get_bin_nums("nocontbad"))):
             print("one or more bins have bad continuum fitting or don't exist")
             return
 
@@ -1455,7 +1455,7 @@ class IFUCube(object):
             bin_num = self._get_bin_nums("nocontbad")
         elif isinstance(bin_num, (int, float)):
             bin_num = [bin_num]
-        if not np.all(np.in1d(bin_num, self._get_bin_nums("nocontbad"))):
+        if not np.all(np.isin(bin_num, self._get_bin_nums("nocontbad"))):
             print("one or more bins have bad continuum fitting or don't exist")
 
         n_bins = len(bin_num)
